@@ -10,7 +10,7 @@ This package provides a unified command-line interface to interact with Binance 
 
 ## Generate API Key and Secret Key
 
-You should have an active Binance account in order to create a valid API key and secret key.
+You should have an active Binance account to create a valid API key and secret key.
 
 You can follow this step by step guide provided by Binance:
 
@@ -28,7 +28,7 @@ The quickest way to get started is to run the `bnc credentials add` command:
 ```bash
 $ bnc credentials add --api_key="YOUR_API_KEY" --secret="YOUR_SECRET_KEY"
 
-Binance CLI's credentials added successfully
+Binance CLI's credentials added successfully.
 ```
 
 When you add your credentials using the previous command, it will create an INI formatted file called `credentials` under `~/.bnc` directory with the following structure:
@@ -81,7 +81,7 @@ $ bnc --verbose <group_commands> <command>
 
 The default output for commands is currently JSON. 
 
-There is also an **ASCII table** format available and **YAML**. You can select either style with the `--output` option at the root command `bnc`
+There is also an **ASCII table** format available and **YAML**. You can select either style with the `--output` option at the root command `bnc.`
 
 ## Example
 
@@ -146,3 +146,11 @@ balances:
 permissions:
 - SPOT
 ```
+
+# JMESPath (--query)
+
+Some commands have an `--query` option that allows extracting and transforming elements from a JSON. It is very useful on occasions where you need to filter a very long response from Binance API. For more information on the expression language used for this option, you can read the [JMESPath Tutorial](https://jmespath.org/tutorial.html)
+
+## Example
+
+*Add example here*
