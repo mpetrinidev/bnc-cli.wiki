@@ -89,7 +89,7 @@ Klines are uniquely identified by their open time.
 - `-et` or `--end_time`
 - `-l` or `--limit`
 
--sy or --symbol and -i or --interval are required
+> ⚠️ -sy or --symbol and -i or --interval are required
 
 ## Examples
 
@@ -117,7 +117,7 @@ Current average price for a symbol.
 
 - `-sy` or `--symbol`
 
--sy or --symbol is required
+> ⚠️ -sy or --symbol is required
 
 ## Examples
 
