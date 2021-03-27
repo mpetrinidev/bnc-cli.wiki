@@ -1,4 +1,4 @@
 # Menu
 
-- [[Binance CLI]]
+- [[Home]]
   - [[Market Data]] 
