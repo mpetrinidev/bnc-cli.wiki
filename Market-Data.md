@@ -1,0 +1,166 @@
+# Market Data
+
+Market Data endpoints are under `bnc market` group command
+
+# Test Connectivity
+
+[https://binance-docs.github.io/apidocs/spot/en/#test-connectivity](https://binance-docs.github.io/apidocs/spot/en/#test-connectivity)
+
+Test connectivity to the REST API.
+
+## **Binance CLI Command**
+
+```bash
+$ bnc market test
+```
+
+# Check Server Time
+
+[https://binance-docs.github.io/apidocs/spot/en/#check-server-time](https://binance-docs.github.io/apidocs/spot/en/#check-server-time)
+
+Test connectivity to the Rest API and get the current server time.
+
+## **Binance CLI Command**
+
+```bash
+$ bnc market server_time
+```
+
+# Exchange Information
+
+[https://binance-docs.github.io/apidocs/spot/en/#exchange-information](https://binance-docs.github.io/apidocs/spot/en/#exchange-information)
+
+Current exchange trading rules and symbol information
+
+## **Binance CLI Command**
+
+```bash
+$ bnc market exchange_info
+```
+
+# Recent Trade List
+
+[https://binance-docs.github.io/apidocs/spot/en/#recent-trades-list](https://binance-docs.github.io/apidocs/spot/en/#recent-trades-list)
+
+Get recent trades.
+
+## **Binance CLI Command**
+
+```bash
+$ bnc market trades [options]
+```
+
+### **Options**
+
+- `-sy` or `--symbol`
+- `-l` or `--limit`
+
+## **Examples**
+
+```bash
+$ bnc market trades --symbol="LTCBTC"
+$ bnc market trades --symbol="LTCBTC" --limit=5
+```
+
+```bash
+$ bnc market trades -sy="LTCBTC"
+$ bnc market trades -sy="LTCBTC" -l=5
+```
+
+# Kline/Candlestick Data
+
+[https://binance-docs.github.io/apidocs/spot/en/#kline-candlestick-data](https://binance-docs.github.io/apidocs/spot/en/#kline-candlestick-data)
+
+Kline/candlestick bars for a symbol.
+
+Klines are uniquely identified by their open time.
+
+## Binance CLI Command
+
+### Options
+
+- `-sy` or `--symbol`
+- `-i` or `--interval` *(possible values: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1d, 3d, 1w, 1M)*
+- `-st` or `--start_time`
+- `-et` or `--end_time`
+- `-l` or `--limit`
+
+-sy or --symbol and -i or --interval are required
+
+## Examples
+
+```bash
+$ bnc market klines --symbol="LTCBTC" --interval=1m
+$ bnc market klines --symbol="LTCBTC" --interval=1m --limit=5
+$ bnc market klines --symbol="LTCBTC" --interval=1m --start_time=1616641790 --limit=5
+
+$ bnc market klines -sy="LTCBTC" -i=1m
+$ bnc market klines -sy="LTCBTC" -i=1m -l=5
+$ bnc market klines -sy="LTCBTC" -i=1m -st=1616641790 -l=5
+```
+
+# Current Average Price
+
+[https://binance-docs.github.io/apidocs/spot/en/#current-average-price](https://binance-docs.github.io/apidocs/spot/en/#current-average-price)
+
+Current average price for a symbol.
+
+## Binance CLI Command
+
+### Options
+
+- `-sy` or `--symbol`
+
+-sy or --symbol is required
+
+## Examples
+
+```bash
+$ bnc market current_avg_price --symbol="LTCBTC"
+$ bnc market current_avg_price -sy="LTCBTC"
+```
+
+# 24hr Ticker Price Change Statistics
+
+[https://binance-docs.github.io/apidocs/spot/en/#24hr-ticker-price-change-statistics](https://binance-docs.github.io/apidocs/spot/en/#24hr-ticker-price-change-statistics)
+
+24 hour rolling window price change statistics. **Careful** when accessing this with no symbol.
+
+## Binance CLI Command
+
+### Options
+
+- `-sy` or `--symbol`
+
+## Examples
+
+```bash
+$ bnc market ticker_24hr --symbol="LTCBTC"
+$ bnc market ticker_24hr -sy="LTCBTC"
+$ bnc market ticker_24hr
+```
+
+# Symbol Price Ticker
+
+[https://binance-docs.github.io/apidocs/spot/en/#symbol-price-ticker](https://binance-docs.github.io/apidocs/spot/en/#symbol-price-ticker)
+
+Latest price for a symbol or symbols.
+
+**Weight:**
+
+- 1 for a single symbol.
+- **2** when the symbol parameter is omitted.
+
+## Binance CLI Command
+
+### Options
+
+- `-sy` or `--symbol`
+
+## Examples
+
+```bash
+$ bnc market ticker_price --symbol="LTCBTC"
+$ bnc market ticker_price -sy="LTCBTC"
+$ bnc market ticker_price
+```
