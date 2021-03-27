@@ -10,9 +10,7 @@ Test connectivity to the REST API.
 
 ## **Binance CLI Command**
 
-```bash
-$ bnc market test
-```
+`bnc market test`
 
 # Check Server Time
 
@@ -22,9 +20,7 @@ Test connectivity to the Rest API and get the current server time.
 
 ## **Binance CLI Command**
 
-```bash
-$ bnc market server_time
-```
+`bnc market server_time`
 
 # Exchange Information
 
@@ -33,6 +29,14 @@ $ bnc market server_time
 Current exchange trading rules and symbol information
 
 ## **Binance CLI Command**
+
+`bnc market exchange_info [options]`
+
+### **Options**
+
+- `--query`
+
+## **Examples**
 
 ```bash
 $ bnc market exchange_info
@@ -46,9 +50,7 @@ Get recent trades.
 
 ## **Binance CLI Command**
 
-```bash
-$ bnc market trades [options]
-```
+`bnc market trades [options]`
 
 ### **Options**
 
@@ -76,6 +78,8 @@ Kline/candlestick bars for a symbol.
 Klines are uniquely identified by their open time.
 
 ## Binance CLI Command
+
+`bnc market klines [options]`
 
 ### Options
 
@@ -107,6 +111,8 @@ Current average price for a symbol.
 
 ## Binance CLI Command
 
+`bnc market current_avg_price [options]`
+
 ### Options
 
 - `-sy` or `--symbol`
@@ -127,6 +133,8 @@ $ bnc market current_avg_price -sy="LTCBTC"
 24 hour rolling window price change statistics. **Careful** when accessing this with no symbol.
 
 ## Binance CLI Command
+
+`bnc market ticker_24hr [options]`
 
 ### Options
 
@@ -152,6 +160,8 @@ Latest price for a symbol or symbols.
 - **2** when the symbol parameter is omitted.
 
 ## Binance CLI Command
+
+`bnc market ticker_price [options]`
 
 ### Options
 
