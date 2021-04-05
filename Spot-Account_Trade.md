@@ -4,6 +4,7 @@ Spot Account/Trade endpoints are under `bnc spot` group command.
 
 Jump to:
 - [New order](#new-order)
+- [Cancel order](#cancel-order)
 - [Query Order (Order status)](#query-order-order-status)
 - [Current Open Orders](#current-open-orders)
 - [Account Information](#account-information)
@@ -62,6 +63,48 @@ $ bnc spot new_order limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" 
 
 
 $ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033
+```
+
+## Cancel Order
+
+[https://binance-docs.github.io/apidocs/spot/en/#cancel-order-trade](https://binance-docs.github.io/apidocs/spot/en/#cancel-order-trade)
+
+Cancel an active order.
+
+**Weight:**
+
+- 1
+
+### Binance CLI Command
+
+`bnc spot cancel_order [options]`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-oid` or`--order_id`
+- `-ocoid` or`--orig_client_order_id`
+- `-ncoid` or `--new_client_order_id`  
+- `-rw` or`--recv_window`
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot cancel_order --symbol="LTCBTC" --order_id=136
+$ bnc spot cancel_order --symbol="LTCBTC" --orig_client_order_id="FNgPVZtPCUP9Uw0zMBGofl"
+$ bnc spot cancel_order --symbol="LTCBTC" --order_id=138 --orig_client_order_id="R0h99zavwIbthu5Tb7QVOh"
+$ bnc spot cancel_order --symbol="LTCBTC" --order_id=141 --orig_client_order_id="9d8SDJbefO9D593XuGa3SZ" --new_client_order_id="my_custom_id"
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot cancel_order -sy "LTCBTC" -oid 6
+$ bnc spot cancel_order -sy="LTCBTC" -ocoid "FNgPVZtPCUP9Uw0zMBGofl"
+$ bnc spot cancel_order -sy="LTCBTC" -oid 138 -ocoid "R0h99zavwIbthu5Tb7QVOh"
+$ bnc spot cancel_order -sy "LTCBTC" -oid 141 -ocoid "9d8SDJbefO9D593XuGa3SZ" -ncoid "my_custom_id"
 ```
 
 
