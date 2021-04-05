@@ -6,6 +6,9 @@ Jump to:
 - [New order](#new-order)
 - [Query Order (Order status)](#query-order-order-status)
 - [Current Open Orders](#current-open-orders)
+- [Account Information](#account-information)
+  - [Filter: free balances greater than 0](#free-balances-greater-than-0) 
+  - [Filter: locked balances greater than 0](#locked-balances-greater-than-0) 
 
 # New order
 
@@ -102,7 +105,6 @@ $ bnc spot order_status -sy "LTCBTC" -oid 6 -ocoid "OryHfXeB5m6T1sVe5cC289"
 
 Get all open orders on a symbol. **Careful** when accessing this with no symbol.
 
-
 **Weight:**
 
 - 1 for a single symbol.
@@ -127,4 +129,40 @@ $ bnc spot open_orders --symbol="LTCBTC"
 
 
 $ bnc spot open_orders -sy "LTCBTC" 
+```
+
+## Account Information
+
+[https://binance-docs.github.io/apidocs/spot/en/#account-information-user_data](https://binance-docs.github.io/apidocs/spot/en/#account-information-user_data)
+
+Get current account information.
+
+**Weight:**
+
+- 5
+
+### Binance CLI Command
+
+`bnc spot account_info [options]`
+
+### Options
+
+- `-q` or `--query`
+
+### Examples
+
+```shell
+$ bnc spot account_info
+```
+
+#### Free balances greater than 0
+
+```shell
+$ bnc spot account_info --query='balances[?to_number(free)>`0`] | { balances: @ }'
+```
+
+#### Locked balances greater than 0
+
+```shell
+$ bnc spot account_info --query='balances[?to_number(locked)>`0`] | { balances: @ }'
 ```
