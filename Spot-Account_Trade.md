@@ -5,6 +5,7 @@ Spot Account/Trade endpoints are under `bnc spot` group command.
 Jump to:
 - [New order](#new-order)
 - [Query Order (Order status)](#query-order-order-status)
+- [Current Open Orders](#current-open-orders)
 
 # New order
 
@@ -56,6 +57,7 @@ Send in a new limit order
 ```shell
 $ bnc spot new_order limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0033
 
+
 $ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033
 ```
 
@@ -84,25 +86,45 @@ Check an order's status.
 ### Examples
 
 ```shell
-$ bnc spot order_status --symbol="LTCBTC" --order_id=6 
-```
+$ bnc spot order_status --symbol="LTCBTC" --order_id=6
+$ bnc spot order_status --symbol="LTCBTC" --orig_client_order_id="OryHfXeB5m6T1sVe5cC289"
+$ bnc spot order_status --symbol="LTCBTC" --order_id=6 --orig_client_order_id="OryHfXeB5m6T1sVe5cC289"
 
-```shell
-$ bnc spot order_status --symbol="LTCBTC" --orig_client_order_id="OryHfXeB5m6T1sVe5cC289" 
-```
 
-```shell
-$ bnc spot order_status --symbol="LTCBTC" --order_id=6 --orig_client_order_id="OryHfXeB5m6T1sVe5cC289" 
-```
-
-```shell
 $ bnc spot order_status -sy "LTCBTC" -oid 6
+$ bnc spot order_status -sy "LTCBTC" -ocoid "OryHfXeB5m6T1sVe5cC289"
+$ bnc spot order_status -sy "LTCBTC" -oid 6 -ocoid "OryHfXeB5m6T1sVe5cC289"
 ```
 
-```shell
-$ bnc spot order_status -sy "LTCBTC" -ocoid "OryHfXeB5m6T1sVe5cC289" 
-```
+## Current Open Orders
+
+[https://binance-docs.github.io/apidocs/spot/en/#current-open-orders-user_data](https://binance-docs.github.io/apidocs/spot/en/#current-open-orders-user_data)
+
+Get all open orders on a symbol. **Careful** when accessing this with no symbol.
+
+
+**Weight:**
+
+- 1 for a single symbol.
+- 40 when the symbol parameter is omitted.
+
+### Binance CLI Command
+
+`bnc spot open_orders [options]`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-rw` or`--recv_window`
+
+### Examples
 
 ```shell
-$ bnc spot order_status -sy "LTCBTC" -oid 6 -ocoid "OryHfXeB5m6T1sVe5cC289" 
+$ bnc spot open_orders
+
+
+$ bnc spot open_orders --symbol="LTCBTC"
+
+
+$ bnc spot open_orders -sy "LTCBTC" 
 ```
