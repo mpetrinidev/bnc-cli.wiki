@@ -4,6 +4,7 @@ Spot Account/Trade endpoints are under `bnc spot` group command.
 
 Jump to:
 - [New order](#new-order)
+- [Query Order (Order status)](#query-order-order-status)
 
 # New order
 
@@ -56,4 +57,52 @@ Send in a new limit order
 $ bnc spot new_order limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0033
 
 $ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033
+```
+
+
+## Query Order (Order status)
+
+[https://binance-docs.github.io/apidocs/spot/en/#query-order-user_data](https://binance-docs.github.io/apidocs/spot/en/#query-order-user_data)
+
+Check an order's status.
+
+**Weight:**
+
+- 1
+
+### Binance CLI Command
+
+`bnc spot order_status [options]`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-oid` or`--order_id`
+- `-ocoid` or`--orig_client_order_id`
+- `-rw` or`--recv_window`
+
+### Examples
+
+```shell
+$ bnc spot order_status --symbol="LTCBTC" --order_id=6 
+```
+
+```shell
+$ bnc spot order_status --symbol="LTCBTC" --orig_client_order_id="OryHfXeB5m6T1sVe5cC289" 
+```
+
+```shell
+$ bnc spot order_status --symbol="LTCBTC" --order_id=6 --orig_client_order_id="OryHfXeB5m6T1sVe5cC289" 
+```
+
+```shell
+$ bnc spot order_status -sy "LTCBTC" -oid 6
+```
+
+```shell
+$ bnc spot order_status -sy "LTCBTC" -ocoid "OryHfXeB5m6T1sVe5cC289" 
+```
+
+```shell
+$ bnc spot order_status -sy "LTCBTC" -oid 6 -ocoid "OryHfXeB5m6T1sVe5cC289" 
 ```
