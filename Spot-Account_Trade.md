@@ -5,6 +5,7 @@ Spot Account/Trade endpoints are under `bnc spot` group command.
 Jump to:
 - [New order](#new-order)
 - [Cancel order](#cancel-order)
+- [Cancel all open orders on a symbol](#cancel-all-open-orders-on-a-symbol)
 - [Query Order (Order status)](#query-order-order-status)
 - [Current Open Orders](#current-open-orders)
 - [Account Information](#account-information)
@@ -102,9 +103,43 @@ $ bnc spot cancel_order --symbol="LTCBTC" --order_id=141 --orig_client_order_id=
 
 ```shell
 $ bnc spot cancel_order -sy "LTCBTC" -oid 6
-$ bnc spot cancel_order -sy="LTCBTC" -ocoid "FNgPVZtPCUP9Uw0zMBGofl"
-$ bnc spot cancel_order -sy="LTCBTC" -oid 138 -ocoid "R0h99zavwIbthu5Tb7QVOh"
+$ bnc spot cancel_order -sy "LTCBTC" -ocoid "FNgPVZtPCUP9Uw0zMBGofl"
+$ bnc spot cancel_order -sy "LTCBTC" -oid 138 -ocoid "R0h99zavwIbthu5Tb7QVOh"
 $ bnc spot cancel_order -sy "LTCBTC" -oid 141 -ocoid "9d8SDJbefO9D593XuGa3SZ" -ncoid "my_custom_id"
+```
+
+## Cancel all open orders on a symbol
+
+[https://binance-docs.github.io/apidocs/spot/en/#cancel-all-open-orders-on-a-symbol-trade](https://binance-docs.github.io/apidocs/spot/en/#cancel-all-open-orders-on-a-symbol-trade)
+
+Cancels all active orders on a symbol.
+This includes OCO orders.
+
+**Weight:**
+
+- 1
+
+### Binance CLI Command
+
+`bnc spot cancel_all_orders [options]`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-rw` or`--recv_window`
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot cancel_all_orders --symbol="LTCBTC"
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot cancel_all_orders -sy "LTCBTC"
 ```
 
 
