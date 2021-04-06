@@ -21,6 +21,7 @@ Different types of orders are under `bnc spot new_order` group command.
 Jump to:
 
 - [Limit Order](#limit-order)
+- [Limit Maker Order](#limit-maker-order)
 
 ## Limit order
 
@@ -64,6 +65,54 @@ $ bnc spot new_order limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" 
 
 
 $ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033
+```
+
+## Limit maker order
+
+Send in a new limit maker order
+
+### Binance CLI Command
+
+`bnc spot new_order limit_maker`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-si` or `--side`
+- `-q` or `--quantity`
+- `-p` or `--price`
+- `-ncoid` or `--new_client_order_id`
+- `-iq` or `--iceberg_qty`
+- `-rw` or `--recv_window`
+- `-nort` or `--new_order_resp_type`
+
+> 🚨 required options:
+> 
+> - -sy  --symbol
+> 
+> - -si --side
+> 
+> - -q --quantity
+> 
+> - -p --price
+
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot new_order limit_maker --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0020
+$ bnc spot new_order limit_maker --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0020 --new_client_order_id="my_custom_id"
+$ bnc spot new_order limit_maker --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0020 --iceberg_qty=0.5
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020
+$ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020 -ncoid "my_custom_id"
+$ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020 -iq 0.5
 ```
 
 ## Cancel Order
