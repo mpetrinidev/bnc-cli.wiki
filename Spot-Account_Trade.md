@@ -37,7 +37,6 @@ Send in a new limit order
 - `-si` or `--side`
 - `-tif` or `--time_in_force`
 - `-q` or `--quantity`
-- `-qoq` or `--quote_order_qty`
 - `-p` or `--price`
 - `-ncoid` or `--new_client_order_id`
 - `-sp` or `--stop_price`
@@ -60,12 +59,24 @@ Send in a new limit order
 
 ### Examples
 
+#### Double hyphen options
+
 ```shell
 $ bnc spot new_order limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0033
-
-
-$ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033
+$ bnc spot new_order limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0036 --new_client_order_id="custom_id"
+$ bnc spot new_order limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0036 --iceberg_qty=0.20
+$ bnc spot new_order limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0036 --new_order_resp_type="ACK"
 ```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033
+$ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033 -ncoid "custom_id"
+$ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033 -iq 0.20
+$ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033 -nort "ACK"
+```
+
 
 ## Limit maker order
 
@@ -105,6 +116,7 @@ Send in a new limit maker order
 $ bnc spot new_order limit_maker --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0020
 $ bnc spot new_order limit_maker --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0020 --new_client_order_id="my_custom_id"
 $ bnc spot new_order limit_maker --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0020 --iceberg_qty=0.5
+$ bnc spot new_order limit_maker --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0020 --new_order_resp_type="FULL"
 ```
 
 #### Single hyphen options
@@ -113,6 +125,7 @@ $ bnc spot new_order limit_maker --symbol="LTCBTC" --side="BUY" --quantity=1 --p
 $ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020
 $ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020 -ncoid "my_custom_id"
 $ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020 -iq 0.5
+$ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020 -nort "FULL"
 ```
 
 ## Cancel Order
