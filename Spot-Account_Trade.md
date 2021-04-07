@@ -22,6 +22,7 @@ Jump to:
 
 - [Limit Order](#limit-order)
 - [Limit Maker Order](#limit-maker-order)
+- [Market Order](#market-order)
 
 ## Limit order
 
@@ -126,6 +127,53 @@ $ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020
 $ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020 -ncoid "my_custom_id"
 $ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020 -iq 0.5
 $ bnc spot new_order limit_maker -sy "LTCBTC" -si "BUY" -q 1 -p 0.0020 -nort "FULL"
+```
+
+## Market order
+
+Send in a new market order
+
+**Note:** 
+
+    Either --quantity (-q) or --quote_order_qty (-qoq) must be sent.
+
+### Binance CLI Command
+
+`bnc spot new_order market`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-si` or `--side`
+- `-q` or `--quantity`
+- `-qoq` or `--quote_order_qty`  
+- `-ncoid` or `--new_client_order_id`
+- `-rw` or `--recv_window`
+- `-nort` or `--new_order_resp_type`
+
+#### Required options
+
+    -sy --symbol
+    -si --side
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot new_order market --symbol="LTCBTC" --side="BUY" --quantity=1
+$ bnc spot new_order market --symbol="LTCBTC" --side="BUY" --quote_order_qty=1
+$ bnc spot new_order market --symbol="LTCBTC" --side="BUY" --quantity=1 --new_client_order_id="custom_id"
+$ bnc spot new_order market --symbol="LTCBTC" --side="BUY" --quantity=1 --new_order_resp_type="RESULT"
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot new_order market -sy "LTCBTC" -si "BUY" -q 1
+$ bnc spot new_order market -sy "LTCBTC" -si "BUY" -qoq 1
+$ bnc spot new_order market -sy "LTCBTC" -si "BUY" -q 1 -ncoid "custom_id"
+$ bnc spot new_order market -sy "LTCBTC" -si "BUY" -q 1 -nort "RESULT"
 ```
 
 ## Cancel Order
