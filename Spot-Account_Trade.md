@@ -23,6 +23,8 @@ Jump to:
 - [Limit Order](#limit-order)
 - [Limit Maker Order](#limit-maker-order)
 - [Market Order](#market-order)
+- [Take Profit Limit Order](#take-profit-limit-order)
+- [Stop Loss Limit Order](#stop-loss-limit-order)
 
 ## Limit order
 
@@ -151,7 +153,7 @@ Send in a new market order
 - `-rw` or `--recv_window`
 - `-nort` or `--new_order_resp_type`
 
-#### Required options
+#### 🚨 Required options
 
     -sy --symbol
     -si --side
@@ -174,6 +176,107 @@ $ bnc spot new_order market -sy "LTCBTC" -si "BUY" -q 1
 $ bnc spot new_order market -sy "LTCBTC" -si "BUY" -qoq 1
 $ bnc spot new_order market -sy "LTCBTC" -si "BUY" -q 1 -ncoid "custom_id"
 $ bnc spot new_order market -sy "LTCBTC" -si "BUY" -q 1 -nort "RESULT"
+```
+
+## Take profit limit order
+
+Send in a new take profit limit order
+
+### Binance CLI Command
+
+`bnc spot new_order take_profit_limit`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-si` or `--side`
+- `-tif` or `--time_in_force`
+- `-q` or `--quantity`
+- `-p` or `--price`
+- `-ncoid` or `--new_client_order_id`  
+- `-sp` or `--stop_price`  
+- `-iq` or `--iceberg_qty`
+- `-rw` or `--recv_window`
+- `-nort` or `--new_order_resp_type`
+
+#### 🚨 Required options
+
+    -sy --symbol
+    -si --side
+    -tif --time_in_force
+    -q --quantity
+    -p --price
+    -sp --stop_price
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot new_order take_profit_limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0020 --stop_price=0.0015
+$ bnc spot new_order take_profit_limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0020 --stop_price=0.0015 --new_client_order_id="custom_id"
+$ bnc spot new_order take_profit_limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0020 --stop_price=0.0015 --iceberg_qty=0.5
+$ bnc spot new_order take_profit_limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0020 --stop_price=0.0015 --new_order_resp_type="FULL"
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot new_order take_profit_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0020 -sp 0.0015
+$ bnc spot new_order take_profit_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0020 -sp 0.0015 -ncoid "custom_id"
+$ bnc spot new_order take_profit_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0020 -sp 0.0015 -iceberg_qty 0.5
+$ bnc spot new_order take_profit_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0020 -sp 0.0015 -nort "FULL"
+```
+
+
+## Stop loss limit order
+
+Send in a new stop loss limit order
+
+### Binance CLI Command
+
+`bnc spot new_order stoo_loss_limit`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-si` or `--side`
+- `-tif` or `--time_in_force`
+- `-q` or `--quantity`
+- `-p` or `--price`
+- `-ncoid` or `--new_client_order_id`  
+- `-sp` or `--stop_price`  
+- `-iq` or `--iceberg_qty`
+- `-rw` or `--recv_window`
+- `-nort` or `--new_order_resp_type`
+
+#### 🚨 Required options
+
+    -sy --symbol
+    -si --side
+    -tif --time_in_force
+    -q --quantity
+    -p --price
+    -sp --stop_price
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot new_order stop_loss_limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0060 --stop_price=0.0050
+$ bnc spot new_order stop_loss_limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0060 --stop_price=0.0050 --new_client_order_id="custom_id"
+$ bnc spot new_order stop_loss_limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0060 --stop_price=0.0050 --iceberg_qty=0.5--iceberg_qty=0.5
+$ bnc spot new_order stop_loss_limit --symbol="LTCBTC" --side="BUY" --time_in_force="GTC" --quantity=1 --price=0.0060 --stop_price=0.0050 --new_order_resp_type="FULL"
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050
+$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -ncoid "custom_id"
+$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -iceberg_qty 0.5
+$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -nort "FULL"
 ```
 
 ## Cancel Order
