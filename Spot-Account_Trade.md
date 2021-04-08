@@ -47,17 +47,23 @@ Send in a new limit order
 - `-rw` or `--recv_window`
 - `-nort` or `--new_order_resp_type`
 
-> 🚨 required options:
-> 
-> - -sy  --symbol
-> 
-> - -si --side
-> 
-> - -tif --time_in_force
-> 
-> - -q --quantity
-> 
-> - -p --price
+### Options
+
+- `-sy` or `--symbol`
+- `-si` or `--side`
+- `-tif` or `--time_in_force`  
+- `-q` or `--quantity`
+- `-p` or `--price`
+- `-rw` or `--recv_window`
+- `-nort` or `--new_order_resp_type`
+
+#### 🚨 Required options
+
+    -sy --symbol
+    -si --side
+    -tif --time_in_force
+    -q --quantity
+    -p --price
 
 
 ### Examples
@@ -100,15 +106,12 @@ Send in a new limit maker order
 - `-rw` or `--recv_window`
 - `-nort` or `--new_order_resp_type`
 
-> 🚨 required options:
-> 
-> - -sy  --symbol
-> 
-> - -si --side
-> 
-> - -q --quantity
-> 
-> - -p --price
+#### 🚨 Required options
+
+    -sy --symbol
+    -si --side
+    -q --quantity
+    -p --price
 
 
 ### Examples
@@ -301,6 +304,10 @@ Cancel an active order.
 - `-ncoid` or `--new_client_order_id`  
 - `-rw` or`--recv_window`
 
+#### 🚨 Required options
+
+    -sy --symbol
+
 ### Examples
 
 #### Double hyphen options
@@ -341,6 +348,10 @@ This includes OCO orders.
 - `-sy` or `--symbol`
 - `-rw` or`--recv_window`
 
+#### 🚨 Required options
+
+    -sy --symbol
+
 ### Examples
 
 #### Double hyphen options
@@ -377,14 +388,23 @@ Check an order's status.
 - `-ocoid` or`--orig_client_order_id`
 - `-rw` or`--recv_window`
 
+#### 🚨 Required options
+
+    -sy --symbol
+
 ### Examples
+
+#### Double hyphen options
 
 ```shell
 $ bnc spot order_status --symbol="LTCBTC" --order_id=6
 $ bnc spot order_status --symbol="LTCBTC" --orig_client_order_id="OryHfXeB5m6T1sVe5cC289"
 $ bnc spot order_status --symbol="LTCBTC" --order_id=6 --orig_client_order_id="OryHfXeB5m6T1sVe5cC289"
+```
 
+#### Single hyphen options
 
+```shell
 $ bnc spot order_status -sy "LTCBTC" -oid 6
 $ bnc spot order_status -sy "LTCBTC" -ocoid "OryHfXeB5m6T1sVe5cC289"
 $ bnc spot order_status -sy "LTCBTC" -oid 6 -ocoid "OryHfXeB5m6T1sVe5cC289"
@@ -412,14 +432,22 @@ Get all open orders on a symbol. **Careful** when accessing this with no symbol.
 
 ### Examples
 
+#### Without options
+
 ```shell
 $ bnc spot open_orders
+```
 
+#### Double hyphen options
 
+```shell
 $ bnc spot open_orders --symbol="LTCBTC"
+```
 
+#### Single hyphen options
 
-$ bnc spot open_orders -sy "LTCBTC" 
+```shell
+$ bnc spot open_orders -sy "LTCBTC"
 ```
 
 ## Account Information
@@ -441,6 +469,8 @@ Get current account information.
 - `-q` or `--query`
 
 ### Examples
+
+#### Without options
 
 ```shell
 $ bnc spot account_info
