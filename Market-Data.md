@@ -111,11 +111,11 @@ Klines are uniquely identified by their open time.
 - `-et` or `--end_time`
 - `-l` or `--limit`
 
-> 🚨 required options:
-> 
-> - -sy  --symbol
-> 
-> - -i --interval
+#### 🚨 Required options
+
+    -sy --symbol
+    -i --interval
+
 
 ### Examples
 
@@ -145,10 +145,9 @@ Current average price for a symbol.
 
 - `-sy` or `--symbol`
 
-> 🚨 required options:
-> 
-> - -sy  --symbol
+#### 🚨 Required options
 
+    -sy --symbol
 
 ### Examples
 
@@ -197,7 +196,7 @@ Latest price for a symbol or symbols.
 **Weight:**
 
 - 1 for a single symbol.
-- **2** when the symbol parameter is omitted.
+- **2** when the symbol parameter is omitted.
 
 ### Binance CLI Command
 

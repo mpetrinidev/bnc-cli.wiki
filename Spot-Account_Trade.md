@@ -47,18 +47,7 @@ Send in a new limit order
 - `-q` or `--quantity`
 - `-p` or `--price`
 - `-ncoid` or `--new_client_order_id`
-- `-sp` or `--stop_price`
 - `-iq` or `--iceberg_qty`
-- `-rw` or `--recv_window`
-- `-nort` or `--new_order_resp_type`
-
-### Options
-
-- `-sy` or `--symbol`
-- `-si` or `--side`
-- `-tif` or `--time_in_force`  
-- `-q` or `--quantity`
-- `-p` or `--price`
 - `-rw` or `--recv_window`
 - `-nort` or `--new_order_resp_type`
 
