@@ -14,6 +14,8 @@ Jump to:
 - [All Orders](#all-orders)
   - [Filter: only take profit limit orders](#get-take_profit_limit-orders)
   - [Filter: all orders except canceled and expired](#get-all-orders-except-canceled-and-expired)
+- [Account Trade List](#account-trade-list)
+  - [Filter: Trades with price less or equal than certain value](#trades-with-price-less-or-equal-than-certain-value)
 
 # New order
 
@@ -538,10 +540,11 @@ $ bnc spot all_orders --symbol="LTCBTC" --limit=1
 #### Single hyphen options
 
 ```shell
-$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050
-$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -ncoid "custom_id"
-$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -iceberg_qty 0.5
-$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -nort "FULL"
+$ bnc spot all_orders -sy "LTCBTC"
+$ bnc spot all_orders -sy "LTCBTC" -oid 497
+$ bnc spot all_orders -sy "LTCBTC" -st 1617896183262
+$ bnc spot all_orders -sy "LTCBTC" -st 1617896183262 -et 1617896193262
+$ bnc spot all_orders -sy "LTCBTC" -l 1
 ```
 
 #### Get TAKE_PROFIT_LIMIT orders.
@@ -555,4 +558,63 @@ $ bnc spot all_orders --symbol="LTCBTC" --query="[?type=='TAKE_PROFIT_LIMIT']"
 ```shell
 $ bnc spot all_orders --symbol="LTCBTC" --query="[?status!='CANCELED' && status != 'EXPIRED']"
 $ bnc spot all_orders --symbol="LTCBTC" --query="[?status!='CANCELED' && status != 'EXPIRED']" --limit=2
+```
+
+## Account trade list
+
+Get trades for a specific account and symbol.
+
+**Weight:**
+
+- 5
+
+**Notes:**
+
+    If fromId is set, it will get id >= that fromId. Otherwise most recent trades are returned.
+
+
+### Binance CLI Command
+
+`bnc spot my_trades [options]`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-st` or `--start_time`
+- `-et` or `--end_time`
+- `-fid` or `--from_id`  
+- `-l` or `--limit`
+- `-rw` or `--recv_window`
+- `--query`
+
+#### 🚨 Required options
+
+    -sy --symbol
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot my_trades --symbol="LTCBTC"
+$ bnc spot my_trades --symbol="LTCBTC" --start_time=1617896183262
+$ bnc spot my_trades --symbol="LTCBTC" --start_time=1617896183262 --end_time=1617896193262
+$ bnc spot my_trades --symbol="LTCBTC" --from_id=497
+$ bnc spot my_trades --symbol="LTCBTC" --limit=1
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot my_trades -sy "LTCBTC"
+$ bnc spot my_trades -sy "LTCBTC" -st 1617896183262
+$ bnc spot my_trades -sy "LTCBTC" -st 1617896183262 -et 1617896193262
+$ bnc spot my_trades -sy "LTCBTC" -fid 497
+$ bnc spot my_trades -sy "LTCBTC" -l 1
+```
+
+#### Trades with price less or equal than certain value.
+
+```shell
+$ bnc spot my_trades --symbol="LTCBTC" --query='[?to_number(price)<=`0.0030`]'
 ```
