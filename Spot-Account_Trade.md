@@ -10,7 +10,10 @@ Jump to:
 - [Current Open Orders](#current-open-orders)
 - [Account Information](#account-information)
   - [Filter: free balances greater than 0](#free-balances-greater-than-0) 
-  - [Filter: locked balances greater than 0](#locked-balances-greater-than-0) 
+  - [Filter: locked balances greater than 0](#locked-balances-greater-than-0)
+- [All Orders](#all-orders)
+  - [Filter: only take profit limit orders](#get-take_profit_limit-orders)
+  - [Filter: all orders except canceled and expired](#get-all-orders-except-canceled-and-expired)
 
 # New order
 
@@ -486,4 +489,70 @@ $ bnc spot account_info --query='balances[?to_number(free)>`0`] | { balances: @ 
 
 ```shell
 $ bnc spot account_info --query='balances[?to_number(locked)>`0`] | { balances: @ }'
+```
+
+## All Orders
+
+Get all account orders; active, canceled, or filled.
+
+**Weight:**
+
+- 5 with symbol.
+
+**Notes:**
+
+    If orderId is set, it will get orders >= that orderId. Otherwise most recent orders are returned.
+
+    For some historical orders cummulativeQuoteQty will be < 0, meaning the data is not available at this time.
+
+### Binance CLI Command
+
+`bnc spot all_orders [options]`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-oid` or `--order_id`
+- `-st` or `--start_time`
+- `-et` or `--end_time`
+- `-l` or `--limit`
+- `-rw` or `--recv_window`
+- `--query`
+
+#### 🚨 Required options
+
+    -sy --symbol
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot all_orders --symbol="LTCBTC"
+$ bnc spot all_orders --symbol="LTCBTC" --order_id=497
+$ bnc spot all_orders --symbol="LTCBTC" --start_time=1617896183262
+$ bnc spot all_orders --symbol="LTCBTC" --start_time=1617896183262 --end_time=1617896193262
+$ bnc spot all_orders --symbol="LTCBTC" --limit=1
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050
+$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -ncoid "custom_id"
+$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -iceberg_qty 0.5
+$ bnc spot new_order stop_loss_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0060 -sp 0.0050 -nort "FULL"
+```
+
+#### Get TAKE_PROFIT_LIMIT orders.
+
+```shell
+$ bnc spot all_orders --symbol="LTCBTC" --query="[?type=='TAKE_PROFIT_LIMIT']"
+```
+
+#### Get all orders except CANCELED and EXPIRED.
+
+```shell
+$ bnc spot all_orders --symbol="LTCBTC" --query="[?status!='CANCELED' && status != 'EXPIRED']"
+$ bnc spot all_orders --symbol="LTCBTC" --query="[?status!='CANCELED' && status != 'EXPIRED']" --limit=2
 ```
