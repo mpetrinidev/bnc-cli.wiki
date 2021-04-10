@@ -12,7 +12,7 @@ This package provides a unified command-line interface to interact with Binance 
 
 You should have an active Binance account to create a valid API key and secret key.
 
-You can follow this step by step guide provided by Binance:
+You can follow this step-by-step guide provided by Binance:
 
 [https://www.binance.com/en/support/faq/360002502072](https://www.binance.com/en/support/faq/360002502072)
 
