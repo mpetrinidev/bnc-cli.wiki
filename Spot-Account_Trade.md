@@ -605,7 +605,7 @@ Send in a new OCO order
 At this date [April 2021], Binance doesn't support `STOP_LOSS` orders for any of the symbols, so if you only use all `required options` for this command, you are going to receive the following message:
 
 ```shell
-$ bnc spot new_oco_order --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0036 --stop_price=0.0020
+$ bnc spot new_oco_order --symbol="LTCBTC" --side="SELL" --quantity=1 --price=0.0036 --stop_price=0.0020
 
 > Stop loss orders are not supported for this symbol.
 ```
