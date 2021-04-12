@@ -16,6 +16,7 @@ Jump to:
   - [Filter: all orders except canceled and expired](#get-all-orders-except-canceled-and-expired)
 - [Account Trade List](#account-trade-list)
   - [Filter: Trades with price less or equal than certain value](#trades-with-price-less-or-equal-than-certain-value)
+- [New OCO Order](#new-oco-order)  
 
 # New order
 
@@ -547,6 +548,99 @@ $ bnc spot all_orders --symbol="LTCBTC" --query="[?type=='TAKE_PROFIT_LIMIT']"
 ```shell
 $ bnc spot all_orders --symbol="LTCBTC" --query="[?status!='CANCELED' && status != 'EXPIRED']"
 $ bnc spot all_orders --symbol="LTCBTC" --query="[?status!='CANCELED' && status != 'EXPIRED']" --limit=2
+```
+
+
+## New OCO Order
+
+Send in a new OCO order
+
+**Weight:**
+
+- 1
+
+**Other Info:**
+
+- Price Restrictions:
+  - SELL: Limit Price > Last Price > Stop Price
+  - BUY: Limit Price < Last Price < Stop Price
+- Quantity Restrictions:
+  - Both legs must have the same quantity
+  - ICEBERG quantities however do not have to be the same.
+- Order Rate Limit
+  - OCO counts as 2 orders against the order rate limit.
+
+### Binance CLI Command
+
+`bnc spot new_oco_order [options]`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-lcoid` or `--list_client_order_id`
+- `-si` or `--side`
+- `-q` or `--quantity`
+- `-limcoid` or `--limit_client_order_id`
+- `-p` or `--price`
+- `-liq` or `--limit_iceberg_qty`
+- `-scoid` or `--stop_client_order_id`
+- `-sp` or `--stop_price`
+- `-slp` or `--stop_limit_price`
+- `-siq` or `--stop_iceberg_qty`
+- `-sltif` or `--stop_limit_time_in_force`
+- `-nort` or `--new_order_resp_type`
+- `-rw` or `--recv_window`
+
+#### 🚨 Required options
+
+    -sy --symbol
+    -si --side
+    -q --quantity
+    -p --price
+    -sp --stop_price
+
+
+### Examples
+
+At this date [April 2021], Binance doesn't support `STOP_LOSS` orders for any of the symbols, so if you only use all `required options` for this command, you are going to receive the following message:
+
+```shell
+$ bnc spot new_oco_order --symbol="LTCBTC" --side="BUY" --quantity=1 --price=0.0036 --stop_price=0.0020
+
+> Stop loss orders are not supported for this symbol.
+```
+
+The solution is to create a `STOP_LOSS_LIMIT` order using optional options.
+
+#### Double hyphen options
+
+```shell
+$ bnc spot new_oco_order --symbol="LTCBTC" --side="SELL" --quantity=1 --price=0.015 --stop_price=0.008 --stop_limit_price=0.0075 --stop_limit_time_in_force="GTC"
+
+$ bnc spot new_oco_order --symbol="LTCBTC" --side="SELL" --quantity=1 --price=0.015 --stop_price=0.008 \
+    --stop_limit_price=0.0075 --stop_limit_time_in_force="GTC" \
+    --list_client_order_id="custom1_list_client_order_id" \
+    --limit_client_order_id="custom_limit_client_order_id" \
+    --stop_client_order_id="custom_stop_client_order_id"
+    
+$ bnc spot new_oco_order --symbol="LTCBTC" --side="SELL" --quantity=1 --price=0.015 --stop_price=0.008 --stop_limit_price=0.0075 --stop_limit_time_in_force="GTC" --limit_iceberg_qty=0.5
+$ bnc spot new_oco_order --symbol="LTCBTC" --side="SELL" --quantity=1 --price=0.015 --stop_price=0.008 --stop_limit_price=0.0075 --stop_limit_time_in_force="GTC" --stop_iceberg_qty=0.5
+$ bnc spot new_oco_order --symbol="LTCBTC" --side="SELL" --quantity=1 --price=0.015 --stop_price=0.008 --stop_limit_price=0.0075 --stop_limit_time_in_force="GTC" --new_order_resp_type="ACK"
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot new_oco_order -sy "LTCBTC" -si "SELL" -q 1 -p 0.015 -sp 0.008 -slp 0.0075 -sltif "GTC"
+
+$ bnc spot new_oco_order -sy "LTCBTC" -si "SELL" -q 1 -p 0.015 -sp 0.008 -slp 0.0075 -sltif "GTC" \
+    -lcoid "custom1_list_client_order_id" \
+    -limcoid "custom_limit_client_order_id" \
+    -scoid "custom_stop_client_order_id"
+    
+$ bnc spot new_oco_order -sy "LTCBTC" -si "SELL" -q 1 -p 0.015 -sp 0.008 -slp 0.0075 -sltif "GTC" -liq 0.5
+$ bnc spot new_oco_order -sy "LTCBTC" -si "SELL" -q 1 -p 0.015 -sp 0.008 -slp 0.0075 -sltif "GTC" -siq 0.5
+$ bnc spot new_oco_order -sy "LTCBTC" -si "SELL" -q 1 -p 0.015 -sp 0.008 -slp 0.0075 -sltif "GTC" -nort "ACK"
 ```
 
 ## Account trade list
