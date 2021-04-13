@@ -17,6 +17,7 @@ Jump to:
 - [Account Trade List](#account-trade-list)
   - [Filter: Trades with price less or equal than certain value](#trades-with-price-less-or-equal-than-certain-value)
 - [New OCO Order](#new-oco-order)  
+- [Cancel OCO Order](#cancel-oco-order)
 
 # New order
 
@@ -642,6 +643,54 @@ $ bnc spot new_oco_order -sy "LTCBTC" -si "SELL" -q 1 -p 0.015 -sp 0.008 -slp 0.
 $ bnc spot new_oco_order -sy "LTCBTC" -si "SELL" -q 1 -p 0.015 -sp 0.008 -slp 0.0075 -sltif "GTC" -siq 0.5
 $ bnc spot new_oco_order -sy "LTCBTC" -si "SELL" -q 1 -p 0.015 -sp 0.008 -slp 0.0075 -sltif "GTC" -nort "ACK"
 ```
+
+## Cancel OCO Order
+
+Cancel an entire Order List.
+
+**Weight:**
+
+- 1
+
+**Additional notes:**
+
+- Canceling an individual leg will cancel the entire OCO
+
+### Binance CLI Command
+
+`bnc spot cancel_oco_order [options]`
+
+### Options
+
+- `-sy` or `--symbol`
+- `-olid` or `--order_list_id`
+- `-lcoid` or `--list_client_order_id`
+- `-ncoid` or `--new_client_order_id`
+- `-rw` or `--recv_window`
+
+#### 🚨 Required options
+
+    -sy --symbol
+    -olid --order_list_id or -lcoid --list_client_order_id
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot cancel_oco_order --symbol="LTCBTC" --order_list_id=578
+$ bnc spot cancel_oco_order --symbol="LTCBTC" --list_client_order_id="QEOBf6o3NyCf2w6jfj1mrP"
+$ bnc spot cancel_oco_order --symbol="LTCBTC" --order_list_id=578 --new_client_order_id="tKTpu9lI1BjNq8vmnNjtsM"
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot cancel_oco_order -sy "LTCBTC" -olid 578
+$ bnc spot cancel_oco_order -sy "LTCBTC" -lcoid "QEOBf6o3NyCf2w6jfj1mrP"
+$ bnc spot cancel_oco_order -sy "LTCBTC" -olid 578 -ncoid "tKTpu9lI1BjNq8vmnNjtsM"
+```
+
 
 ## Account trade list
 
