@@ -14,10 +14,11 @@ Jump to:
 - [All Orders](#all-orders)
   - [Filter: only take profit limit orders](#get-take_profit_limit-orders)
   - [Filter: all orders except canceled and expired](#get-all-orders-except-canceled-and-expired)
-- [Account Trade List](#account-trade-list)
-  - [Filter: Trades with price less or equal than certain value](#trades-with-price-less-or-equal-than-certain-value)
 - [New OCO Order](#new-oco-order)  
 - [Cancel OCO Order](#cancel-oco-order)
+- [Query OCO Order](#query-oco-order)
+- [Account Trade List](#account-trade-list)
+  - [Filter: Trades with price less or equal than certain value](#trades-with-price-less-or-equal-than-certain-value)
 
 # New order
 
@@ -691,6 +692,45 @@ $ bnc spot cancel_oco_order -sy "LTCBTC" -lcoid "QEOBf6o3NyCf2w6jfj1mrP"
 $ bnc spot cancel_oco_order -sy "LTCBTC" -olid 578 -ncoid "tKTpu9lI1BjNq8vmnNjtsM"
 ```
 
+## Query OCO Order
+
+Retrieves a specific OCO based on provided optional parameters
+
+**Weight:**
+
+- 1
+
+### Binance CLI Command
+
+`bnc spot oco_order [options]`
+
+### Options
+
+- `-olid` or `--order_list_id`
+- `-lcoid` or `--list_client_order_id`
+- `-rw` or `--recv_window`
+
+#### 🚨 Required options
+
+    -olid --order_list_id or -lcoid --list_client_order_id
+
+### Examples
+
+#### Double hyphen options
+
+```shell
+$ bnc spot oco_order --order_list_id=592 
+$ bnc spot oco_order --list_client_order_id="ykprg1hXtgmNjHVcZ3YKNM"
+$ bnc spot oco_order --order_list_id=592 --list_client_order_id="ykprg1hXtgmNjHVcZ3YKNM"
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot oco_order -olid 592 
+$ bnc spot oco_order -lcoid "ykprg1hXtgmNjHVcZ3YKNM"
+$ bnc spot oco_order -olid 592 -lcoid "ykprg1hXtgmNjHVcZ3YKNM"
+```
 
 ## Account trade list
 
