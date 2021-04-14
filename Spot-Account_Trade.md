@@ -18,6 +18,7 @@ Jump to:
 - [Cancel OCO Order](#cancel-oco-order)
 - [Query OCO Order](#query-oco-order)
 - [Query all OCO Order](#query-all-oco-order)
+- [Query open OCO Orders](#query-open-oco-orders)
 - [Account Trade List](#account-trade-list)
   - [Filter: Trades with price less or equal than certain value](#trades-with-price-less-or-equal-than-certain-value)
 
@@ -775,6 +776,25 @@ $ bnc spot all_oco_orders -st 1618359398560 -et 1618359398567
 $ bnc spot all_oco_orders -l 2
 ```
 
+## Query open OCO Orders
+
+**Weight:**
+
+- 2
+
+### Binance CLI Command
+
+`bnc spot open_oco_orders [options]`
+
+### Options
+
+- `-rw` or `--recv_window`
+
+### Examples
+
+```shell
+$ bnc spot open_oco_orders
+```
 
 ## Account trade list
 
