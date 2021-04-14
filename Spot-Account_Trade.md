@@ -17,6 +17,7 @@ Jump to:
 - [New OCO Order](#new-oco-order)  
 - [Cancel OCO Order](#cancel-oco-order)
 - [Query OCO Order](#query-oco-order)
+- [Query all OCO Order](#query-all-oco-order)
 - [Account Trade List](#account-trade-list)
   - [Filter: Trades with price less or equal than certain value](#trades-with-price-less-or-equal-than-certain-value)
 
@@ -731,6 +732,49 @@ $ bnc spot oco_order -olid 592
 $ bnc spot oco_order -lcoid "ykprg1hXtgmNjHVcZ3YKNM"
 $ bnc spot oco_order -olid 592 -lcoid "ykprg1hXtgmNjHVcZ3YKNM"
 ```
+
+## Query all OCO Order
+
+Retrieves all OCO based on provided optional parameters
+
+**Weight:**
+
+- 10
+
+### Binance CLI Command
+
+`bnc spot all_oco_orders [options]`
+
+### Options
+
+- `-fid` or `--from_id`
+- `-st` or `--start_time`
+- `-et` or `--end_time`
+- `-l` or `--limit`
+- `-rw` or `--recv_window`
+
+### Examples
+
+```shell
+$ bnc spot all_oco_orders
+```
+
+#### Double hyphen options
+
+```shell 
+$ bnc spot all_oco_orders --from_id=590
+$ bnc spot all_oco_orders --start_time=1618359398560 --end_time=1618359398567
+$ bnc spot all_oco_orders --limit=2
+```
+
+#### Single hyphen options
+
+```shell
+$ bnc spot all_oco_orders -fid 590
+$ bnc spot all_oco_orders -st 1618359398560 -et 1618359398567
+$ bnc spot all_oco_orders -l 2
+```
+
 
 ## Account trade list
 
