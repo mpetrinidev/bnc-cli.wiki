@@ -6,6 +6,8 @@ Jump to:
 - [Test Connectivity](#test-connectivity)
 - [Check Server Time](#check-server-time)
 - [Exchange Information](#exchange-information)
+  - [Filter: Get info related to one symbol: BNBUSDT](#get-info-related-to-one-symbol-bnbusdt)
+  - [Filter: Get supported order types of BNBUSDT](#get-supported-order-types-of-bnbusdt)  
 - [Recent Trade List](#recent-trade-list)
 - [Kline/Candlestick Data](#klinecandlestick-data)
 - [Current Average Price](#current-average-price)
@@ -62,6 +64,18 @@ Current exchange trading rules and symbol information
 
 ```shell
 $ bnc market exchange_info
+```
+
+#### Get info related to one symbol: BNBUSDT
+
+```shell
+$ bnc market exchange_info --query="symbols[?symbol=='BNBUSDT']"
+```
+
+#### Get supported order types of BNBUSDT
+
+```shell
+$ bnc market exchange_info --query="symbols[?symbol=='BNBUSDT'].orderTypes"
 ```
 
 ## Recent Trade List
