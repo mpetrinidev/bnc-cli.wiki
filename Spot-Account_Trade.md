@@ -8,9 +8,6 @@ Jump to:
 - [Cancel all open orders on a symbol](#cancel-all-open-orders-on-a-symbol)
 - [Query Order (Order status)](#query-order-order-status)
 - [Current Open Orders](#current-open-orders)
-- [Account Information](#account-information)
-  - [Filter: free balances greater than 0](#free-balances-greater-than-0) 
-  - [Filter: locked balances greater than 0](#locked-balances-greater-than-0)
 - [All Orders](#all-orders)
   - [Filter: only take profit limit orders](#get-take_profit_limit-orders)
   - [Filter: all orders except canceled and expired](#get-all-orders-except-canceled-and-expired)
@@ -19,6 +16,9 @@ Jump to:
 - [Query OCO Order](#query-oco-order)
 - [Query all OCO Order](#query-all-oco-order)
 - [Query open OCO Orders](#query-open-oco-orders)
+- [Account Information](#account-information)
+  - [Filter: free balances greater than 0](#free-balances-greater-than-0) 
+  - [Filter: locked balances greater than 0](#locked-balances-greater-than-0)  
 - [Account Trade List](#account-trade-list)
   - [Filter: Trades with price less or equal than certain value](#trades-with-price-less-or-equal-than-certain-value)
 
@@ -84,7 +84,6 @@ $ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033 -nco
 $ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033 -iq 0.20
 $ bnc spot new_order limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0033 -nort "ACK"
 ```
-
 
 ## Limit maker order
 
@@ -230,7 +229,6 @@ $ bnc spot new_order take_profit_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p
 $ bnc spot new_order take_profit_limit -sy "LTCBTC" -si "BUY" -tif "GTC" -q 1 -p 0.0020 -sp 0.0015 -nort "FULL"
 ```
 
-
 ## Stop loss limit order
 
 Send in a new stop loss limit order
@@ -365,7 +363,6 @@ $ bnc spot cancel_all_orders --symbol="LTCBTC"
 $ bnc spot cancel_all_orders -sy "LTCBTC"
 ```
 
-
 ## Query Order (Order status)
 
 [https://binance-docs.github.io/apidocs/spot/en/#query-order-user_data](https://binance-docs.github.io/apidocs/spot/en/#query-order-user_data)
@@ -449,44 +446,6 @@ $ bnc spot open_orders --symbol="LTCBTC"
 $ bnc spot open_orders -sy "LTCBTC"
 ```
 
-## Account Information
-
-[https://binance-docs.github.io/apidocs/spot/en/#account-information-user_data](https://binance-docs.github.io/apidocs/spot/en/#account-information-user_data)
-
-Get current account information.
-
-**Weight:**
-
-- 5
-
-### Binance CLI Command
-
-`bnc spot account_info [options]`
-
-### Options
-
-- `-q` or `--query`
-
-### Examples
-
-#### Without options
-
-```shell
-$ bnc spot account_info
-```
-
-#### Free balances greater than 0
-
-```shell
-$ bnc spot account_info --query='balances[?to_number(free)>`0`] | { balances: @ }'
-```
-
-#### Locked balances greater than 0
-
-```shell
-$ bnc spot account_info --query='balances[?to_number(locked)>`0`] | { balances: @ }'
-```
-
 ## All Orders
 
 Get all account orders; active, canceled, or filled.
@@ -553,7 +512,6 @@ $ bnc spot all_orders --symbol="LTCBTC" --query="[?type=='TAKE_PROFIT_LIMIT']"
 $ bnc spot all_orders --symbol="LTCBTC" --query="[?status!='CANCELED' && status != 'EXPIRED']"
 $ bnc spot all_orders --symbol="LTCBTC" --query="[?status!='CANCELED' && status != 'EXPIRED']" --limit=2
 ```
-
 
 ## New OCO Order
 
@@ -794,6 +752,44 @@ $ bnc spot all_oco_orders -l 2
 
 ```shell
 $ bnc spot open_oco_orders
+```
+
+## Account Information
+
+[https://binance-docs.github.io/apidocs/spot/en/#account-information-user_data](https://binance-docs.github.io/apidocs/spot/en/#account-information-user_data)
+
+Get current account information.
+
+**Weight:**
+
+- 5
+
+### Binance CLI Command
+
+`bnc spot account_info [options]`
+
+### Options
+
+- `-q` or `--query`
+
+### Examples
+
+#### Without options
+
+```shell
+$ bnc spot account_info
+```
+
+#### Free balances greater than 0
+
+```shell
+$ bnc spot account_info --query='balances[?to_number(free)>`0`] | { balances: @ }'
+```
+
+#### Locked balances greater than 0
+
+```shell
+$ bnc spot account_info --query='balances[?to_number(locked)>`0`] | { balances: @ }'
 ```
 
 ## Account trade list
