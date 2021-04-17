@@ -36,6 +36,13 @@ Jump to:
 - [Take Profit Limit Order](#take-profit-limit-order)
 - [Stop Loss Limit Order](#stop-loss-limit-order)
 
+## Stop Loss and Take Profit orders
+
+At this date [April 2021], Binance doesn't support `STOP_LOSS` or `TAKE_PROFIT` orders for any of the symbols.
+Instead, you have to use `STOP_LOSS_LIMIT` or `TAKE_PROFIT_LIMIT` orders.
+
+If you discovered a symbol allowed to create a STOP_LOSS or TAKE_PROFIT orders, you could fill an [issue](https://github.com/mpetrinidev/bnc-cli/issues) to inform this.
+
 ## Limit order
 
 Send in a new limit order

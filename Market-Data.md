@@ -135,14 +135,14 @@ Klines are uniquely identified by their open time.
 
 ```shell
 $ bnc market klines --symbol="LTCBTC" --interval=1m
-$ bnc market klines --symbol="LTCBTC" --interval=1m --limit=5
-$ bnc market klines --symbol="LTCBTC" --interval=1m --start_time=1616641790 --limit=5
+$ bnc market klines --symbol="LTCBTC" --interval=1m --start_time=1618670280000 --end_time=1618670579999
+$ bnc market klines --symbol="LTCBTC" --interval=1m --limit=1
 ```
 
 ```shell
 $ bnc market klines -sy "LTCBTC" -i 1m
-$ bnc market klines -sy "LTCBTC" -i 1m -l 5
-$ bnc market klines -sy "LTCBTC" -i 1m -st 1616641790 -l 5
+$ bnc market klines -sy "LTCBTC" -i 1m -st 1618670280000 -et 1618670579999
+$ bnc market klines -sy "LTCBTC" -i 1m -l 1
 ```
 
 ## Current Average Price
