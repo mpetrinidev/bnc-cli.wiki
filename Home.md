@@ -138,6 +138,13 @@ $ export BNC_CLI_API_KEY=<YOUR_API_KEY>
 $ export BNC_CLI_SECRET_KEY=<YOUR_SECRET_KEY>
 ```
 
+The testnet version uses different environment variables:
+
+```bash
+$ export BNC_TESTNET_CLI_API_KEY=<YOUR_API_KEY>
+$ export BNC_TESTNET_CLI_SECRET_KEY=<YOUR_SECRET_KEY>
+```
+
 # Basic Commands
 
 A BNC CLI command has the following structure:
@@ -242,7 +249,3 @@ permissions:
 # JMESPath (--query)
 
 Some commands have an `--query` option that allows extracting and transforming elements from a JSON. It is very useful on occasions where you need to filter a very long response from Binance API. For more information on the expression language used for this option, you can read the [JMESPath Tutorial](https://jmespath.org/tutorial.html)
-
-## Example
-
-*Add example here*
